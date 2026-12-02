@@ -19,7 +19,7 @@
  *
  * 用法见 references/components-shared/filter-bar.md。
  */
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { IconUp, IconDown, IconSave, IconUndo } from '@arco-iconbox/vue-pangea-mobile';
 
 export interface FilterOption {
@@ -113,16 +113,25 @@ function updateAdvancedField(field: string, value: string) {
   emit('update:advancedForm', { ...props.advancedForm, [field]: value });
 }
 
+// Arco 的下拉不会把 aria-label 传给内部 input，读屏读不出名称：挂载后手动补上
+const rootRef = ref<HTMLElement | null>(null);
+onMounted(() => {
+  rootRef.value?.querySelectorAll('.arco-select-view-single[aria-label]').forEach((el) => {
+    el.querySelector('input')?.setAttribute('aria-label', el.getAttribute('aria-label') || '');
+  });
+});
+
 function toggleAdvanced() {
   emit('update:advancedVisible', !props.advancedVisible);
 }
 </script>
 
 <template>
-  <div class="pg-filter-bar">
+  <div ref="rootRef" class="pg-filter-bar">
     <!-- 筛选行：标题 slot + 筛选方案 + 简单搜索 + 展开/折叠按钮 -->
     <div class="pg-filter-bar__row">
-      <div class="pg-filter-bar__title">
+      <!-- 没传 #title 时不渲染：空的占位块会和控件之间多出一个 gap，使控件换行后左缘缩进 12px -->
+      <div v-if="$slots.title" class="pg-filter-bar__title">
         <slot name="title" />
       </div>
       <div class="pg-filter-bar__controls">
@@ -143,6 +152,7 @@ function toggleAdvanced() {
             v-if="hasSearchFields"
             :model-value="searchField"
             size="small"
+            aria-label="搜索字段"
             :style="{ width: '80px' }"
             @update:model-value="(v) => emit('update:searchField', v as string | number | undefined)"
           >
@@ -218,6 +228,8 @@ function toggleAdvanced() {
 }
 
 .pg-filter-bar__controls {
+  /* 没有标题时也保持靠右（有标题时标题 flex:1 撑开，此项不影响） */
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 8px;
