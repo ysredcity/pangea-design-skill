@@ -102,9 +102,9 @@ const log = (msg) => {
   }
 }
 
-// 3) LazyChart.vue / FilterBar.vue → templates/components/
+// 3) LazyChart.vue / FilterBar.vue / ActionLink.vue → templates/components/
 {
-  const names = ['LazyChart.vue', 'FilterBar.vue'];
+  const names = ['LazyChart.vue', 'FilterBar.vue', 'ActionLink.vue'];
   for (const name of names) {
     const src = join(STARTER, 'src', 'components', name);
     if (existsSync(src)) {
@@ -127,7 +127,8 @@ for (const name of EXAMPLE_PAGES) {
     // 页面组件用 '@/components/Xxx.vue'；website 里同步组件在 generated/templates/components/
     return content
       .replace("@/components/LazyChart.vue", "../../components/LazyChart.vue")
-      .replace("@/components/FilterBar.vue", "../../components/FilterBar.vue");
+      .replace("@/components/FilterBar.vue", "../../components/FilterBar.vue")
+      .replace("@/components/ActionLink.vue", "../../components/ActionLink.vue");
   });
   log(`templates/pages/${name}`);
 }
@@ -140,7 +141,10 @@ for (const product of BUSINESS_PRODUCTS) {
     process.exitCode = 1;
     continue;
   }
-  copyDir(src, join(BIZ_DIR, product));
+  // 业务组件同样引用共享组件 ActionLink：改写为相对路径（generated/business/<产品>/ → generated/templates/components/）
+  copyDir(src, join(BIZ_DIR, product), (path, content) =>
+    content.replace("@/components/ActionLink.vue", "../../templates/components/ActionLink.vue"),
+  );
   log(`business/${product}`);
 }
 

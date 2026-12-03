@@ -1,6 +1,6 @@
 ---
 name: pangea-shared-components
-description: "通用共享组件总览：从多个页面模板中提炼出的可复用 UI 片段（非 Arco 原生组件，也非某产品的业务组件）。当前收录 FilterBar 复合筛选器。"
+description: "通用共享组件总览：从多个页面模板中提炼出的可复用 UI 片段（非 Arco 原生组件，也非某产品的业务组件）。当前收录 FilterBar 复合筛选器、ActionLink 可键盘操作的文字操作。"
 user-invocable: false
 ---
 
@@ -17,7 +17,8 @@ user-invocable: false
 ```
 references/components-shared/
 ├── README.md          ← 本文件
-└── filter-bar.md       ← FilterBar 组件文档
+├── filter-bar.md       ← FilterBar 组件文档
+└── action-link.md      ← ActionLink 组件文档
 ```
 
 组件**源码**统一放在脚手架 `templates/project-starter/src/components/`（与产品专属业务组件的 `src/components/<产品 key>/` 区分：本层组件不带产品前缀、不带子目录）。
@@ -37,6 +38,7 @@ references/components-shared/
 | 组件 | 说明 | 被谁使用 |
 |---|---|---|
 | [FilterBar](filter-bar.md) `FilterBar.vue` | 复合筛选器：筛选方案 + 简单搜索 + 可展开高级筛选面板 + 操作按钮组；标题区域为插槽 | [卡片列表页](../patterns/page-card-list.md)、[基础列表页](../patterns/page-filter-list.md) |
+| [ActionLink](action-link.md) `ActionLink.vue` | 外观同 `a-link`、可键盘到达并用回车/空格触发的文字操作 | 简单列表页、基础列表页、卡片列表页、左树右表列表页、仪表板、审批详情页 |
 
 ## 新增一个共享组件（维护者）
 

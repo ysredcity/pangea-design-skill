@@ -83,7 +83,7 @@ meta:
 ### 表格区域（沿用[简单列表页](page-simple-list.md)，不要另造一套）
 - 表格高度撑满父容器（`flex: 1; min-height: 0`），`:scroll="{ y: '100%' }"` 内部滚动
 - `size="medium"`（见 [design.md 2.2](../design.md#22-控件密度)）、`:bordered="{ wrapper: true }"`、行选择 checkbox
-- 状态列用 `<a-badge :status :text>`（[不只靠颜色](../design.md#23-状态不只靠颜色传达)）；操作列用 `<a-link>`
+- 状态列用 `<a-badge :status :text>`（[不只靠颜色](../design.md#23-状态不只靠颜色传达)）；操作列用 [ActionLink](../components-shared/action-link.md)
 
 ### 分页
 - 同简单列表页：总数左对齐（`margin-right: auto`）+ 翻页器右对齐，`size="small"`，含 `show-jumper` + `show-page-size`

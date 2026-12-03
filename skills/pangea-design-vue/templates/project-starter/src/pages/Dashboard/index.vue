@@ -10,6 +10,7 @@
  *
  * 这是「示例」而非模板：结构可整体改动，但组件/变量/配色须继续遵循设计系统约定。
  */
+import ActionLink from '@/components/ActionLink.vue';
 import { ref } from 'vue';
 import LazyChart from '@/components/LazyChart.vue';
 import {
@@ -209,7 +210,7 @@ function trendTagColor(type: string) {
             <IconQuestionCircle class="pg-dash__panel-help" />
           </template>
           <template #extra>
-            <a-link>查看全部 <IconRight /></a-link>
+            <ActionLink>查看全部 <IconRight /></ActionLink>
           </template>
 
           <a-tabs v-model:active-key="processTab" type="capsule">
@@ -259,7 +260,7 @@ function trendTagColor(type: string) {
               <a-badge :status="record.statusType" :text="record.status" />
             </template>
             <template #action>
-              <a-link>进入</a-link>
+              <ActionLink>进入</ActionLink>
             </template>
           </a-table>
         </a-card>
@@ -273,7 +274,7 @@ function trendTagColor(type: string) {
             <span class="pg-dash__panel-title">项目总体情况</span>
           </template>
           <template #extra>
-            <a-link>项目列表 <IconRight /></a-link>
+            <ActionLink>项目列表 <IconRight /></ActionLink>
           </template>
 
           <div class="pg-dash__desc-line">汇总当前组织内进行中的项目、配置项、基线和变更状态。</div>

@@ -116,6 +116,7 @@ import { computed, reactive, ref, watch } from 'vue';
 import { Message, Modal } from '@arco-design/web-vue';
 import { IconPlus, IconFile, IconMore, IconList } from '@arco-iconbox/vue-pangea-mobile';
 import FilterBar from '@/components/FilterBar.vue';
+import ActionLink from '@/components/ActionLink.vue';
 
 const treeData = ref([/* 主表树，TODO 换接口 */]);
 const treeKeyword = ref('');
@@ -147,7 +148,7 @@ watch(selectedNodeKeys, () => {
   <div class="pg-tree-table">
     <div class="pg-tree-table__header">
       <h2 class="pg-tree-table__title">{{ pageTitle }}</h2>
-      <a-link><template #icon><IconFile /></template>帮助文档</a-link>
+      <ActionLink><template #icon><IconFile /></template>帮助文档</ActionLink>
     </div>
 
     <div class="pg-tree-table__wrapper">

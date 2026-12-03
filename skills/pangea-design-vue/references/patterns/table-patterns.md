@@ -38,6 +38,17 @@ const data = [
 </template>
 ```
 
+## 操作列可键盘操作
+> Pangea 本地补充（非上游照搬）：来自一次真实走查（设备巡检工单原型），行内动作用键盘到不了。
+- `<a-link @click="...">` 渲染成不带 `href` 的 `<a>`，**不在 Tab 顺序里**，键盘用户无法打开详情或执行动作。
+- 行内动作（查看、编辑、派发、关闭等）**用共享组件 [ActionLink](../components-shared/action-link.md)**：外观与 `a-link` 一致，自带 `tabindex`、`role="button"`，回车、空格触发。
+```vue
+<ActionLink @click="openDetail(record)">查看</ActionLink>
+<ActionLink status="danger" @click="remove(record)">删除</ActionLink>
+```
+- 需要按钮外观时用 `<a-button type="text" size="small">`（原生 `<button>`，天然可聚焦）。
+- 只有真正跳转地址的链接才用 `<a-link href="...">`；本系统是 hash 路由，不要写 `href="#"`。
+- 主题的链接文字使用主色（对比度约 2.88:1）是盘古3.0 的既定设计，不作为问题；但焦点必须可见（G7）。
 ## 远程数据
 
 - 将分页、筛选、排序状态放在本地响应式状态中。

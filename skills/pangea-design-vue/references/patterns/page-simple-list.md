@@ -59,7 +59,7 @@ meta:
 - 行选择：开启 `row-selection`（checkbox）
 - 表头：背景 `var(--color-fill-2)`，文字 `14px semibold color-text-1`
 - 单元格：padding `16px` 水平、`7px` 垂直，`14px regular color-text-1`
-- 操作列：使用 `<a-link>` 组件，颜色 `primary-6`，多个操作间 `gap: 8px`
+- 操作列：使用 [ActionLink](../components-shared/action-link.md)（外观同 `a-link`，可键盘操作），颜色 `primary-6`，多个操作间 `gap: 8px`
 - 状态列：使用 `<a-badge :status="..." :text="..." />`（独立使用，不包裹子元素）
 - 右上角可选：列设置图标按钮（齿轮图标）
 
@@ -81,6 +81,7 @@ meta:
  */
 import { ref, reactive } from 'vue';
 import FilterBar from '@/components/FilterBar.vue';
+import ActionLink from '@/components/ActionLink.vue';
 
 // ====== 页面标题（按实际业务替换） ======
 const pageTitle = '简单列表页';
@@ -162,6 +163,12 @@ function onSearch() {
 function handleCreate() {
   // TODO: 跳转到新建页 or 打开弹窗
 }
+function handleView(record: Record<string, any>) {
+  // TODO: 打开详情，record 为当前行
+}
+function handleEdit(record: Record<string, any>) {
+  // TODO: 打开编辑，record 为当前行
+}
 </script>
 
 <template>
@@ -218,10 +225,10 @@ function handleCreate() {
           </template>
 
           <!-- 操作列 -->
-          <template #actions>
+          <template #actions="{ record }">
             <a-space :size="8">
-              <a-link>查看</a-link>
-              <a-link>编辑</a-link>
+              <ActionLink @click="handleView(record)">查看</ActionLink>
+              <ActionLink @click="handleEdit(record)">编辑</ActionLink>
             </a-space>
           </template>
         </a-table>
@@ -333,7 +340,7 @@ function handleCreate() {
 5. **表格行选择**：默认开启 checkbox，如不需要可移除 `:row-selection` 属性。
 6. **表格撑满高度**：table-wrap 容器 `flex: 1; min-height: 0`，配合 `:scroll="{ y: '100%' }"` 和 `:deep()` 样式让表格体内滚动。
 7. **状态列**：使用 `<a-badge :status :text>` 独立展示状态点+文字，定义 `statusMap` 映射业务状态到 badge 类型（success/processing/warning/danger/normal）。
-8. **操作列**：使用 `<a-link>` 组件（品牌色链接），不要用 `<a-button type="text">`。多操作间 `gap: 8px`。
+8. **操作列**：使用 `ActionLink`（品牌色链接，可键盘操作），不要用 `<a-button type="text">`，也不要直接用无 `href` 的 `<a-link @click>`。多操作间 `gap: 8px`。
 9. **分页**：与表格分离（`:pagination="false"` + 独立 `<a-pagination>`），总条数 `margin-right: auto` 左对齐，分页器靠右。`size="small"` 对应设计稿的小尺寸分页。
 10. **mock 数据**：PM demo 用 `setTimeout` 模拟；开发交付时替换为 `fetch`/`axios` 接口调用。
 11. **表格边框**：使用 `:bordered="{ wrapper: true }"` 只加外层圆角边框，不加单元格竖线。

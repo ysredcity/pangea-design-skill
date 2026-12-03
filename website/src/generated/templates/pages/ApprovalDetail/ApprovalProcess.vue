@@ -10,6 +10,7 @@
  *
  * 说明：选人（转办/沟通/加签/传阅）用候选人下拉模拟，真实项目应替换为组织架构选人组件。
  */
+import ActionLink from '../../components/ActionLink.vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import { Message } from '@arco-design/web-vue';
 import { IconLink, IconUpload, IconFlow, IconPlus, IconInfoCircle } from '@arco-iconbox/vue-pangea-mobile';
@@ -227,7 +228,7 @@ defineExpose({ focusComment });
           <!-- 顶部一行：显示审批记录开关 + 以发起人身份操作 -->
           <div class="pg-approval-process__bar">
             <a-checkbox v-model="showRecords">显示审批记录</a-checkbox>
-            <a-link @click="openOrigin">以发起人身份操作</a-link>
+            <ActionLink @click="openOrigin">以发起人身份操作</ActionLink>
           </div>
 
           <a-table
@@ -244,10 +245,10 @@ defineExpose({ focusComment });
             <template #comment="{ record }">
               <div class="pg-approval-process__comment">
                 <span>{{ record.comment }}</span>
-                <a-link v-if="record.attachment" @click="openAttachment(record.attachment)">
+                <ActionLink v-if="record.attachment" @click="openAttachment(record.attachment)">
                   <template #icon><IconLink /></template>
                   {{ record.attachment }}
-                </a-link>
+                </ActionLink>
               </div>
             </template>
           </a-table>
@@ -316,10 +317,10 @@ defineExpose({ focusComment });
                 <div class="pg-approval-grid__label">即将流向</div>
                 <div class="pg-approval-grid__value pg-approval-grid__value--pick">
                   <!-- TODO 开发交付时替换为标准人员选择器 -->
-                  <a-link>
+                  <ActionLink>
                     <template #icon><IconPlus /></template>
                     {{ cfg.pickLabel }}
-                  </a-link>
+                  </ActionLink>
                 </div>
               </div>
 

@@ -367,6 +367,7 @@ app.mount('#app');
 多个页面模板共用、不含任何产品业务假设的可复用 UI 片段（非 Arco 原生组件、非产品业务组件），统一放在 [references/components-shared/](references/components-shared/README.md)：
 
 - **FilterBar 复合筛选器** → [文档](references/components-shared/filter-bar.md)：筛选方案 / 搜索框 / 可展开筛选面板三种筛选方式，**各有独立开关**（`show-filter-plan`、`show-search`、`show-advanced-panel`，默认全开）按场景启停；**不含操作按钮组**，与其并列由页面自己渲染；标题区域为 `#title` 插槽（可放纯文字、`a-radio-group type="button"` 等）。已用于[简单列表页](references/patterns/page-simple-list.md)、[卡片列表页](references/patterns/page-card-list.md)、[基础列表页](references/patterns/page-filter-list.md)、[左树右表列表页](references/patterns/page-tree-table.md)（4 个列表类模板的搜索/筛选区**全部**统一由它实现）。源码 `src/components/FilterBar.vue`。
+- **ActionLink 可键盘操作的文字操作** → [文档](references/components-shared/action-link.md)：外观与 `a-link` 一致，自带 `tabindex` / `role="button"`，回车、空格触发 click。表格操作列、卡片「更多」、区块旁「查看全部」等**点击触发动作**的文字链接一律用它，不要直接用无 `href` 的 `<a-link @click>`（不在 Tab 顺序里，G7）。真正跳转地址才用带 `href` 的 `a-link`。源码 `src/components/ActionLink.vue`。
 
 新增页面若需要同样的复合筛选器页头，直接复用该组件，不要重新实现一套。
 

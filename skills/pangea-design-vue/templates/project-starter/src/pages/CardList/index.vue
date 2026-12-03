@@ -5,6 +5,7 @@
  * 以卡片形式呈现数据列表。卡片统一用 Arco a-card；网格自适应换行。
  * 复制此模板到 src/pages/<PageName>/index.vue，替换卡片字段与数据。
  */
+import ActionLink from '@/components/ActionLink.vue';
 import { ref, reactive } from 'vue';
 import {
   IconThumbUp,
@@ -140,7 +141,7 @@ function handleCreate() {
           >
             <template #title>{{ item.title }}</template>
             <template #extra>
-              <a-link>More</a-link>
+              <ActionLink>More</ActionLink>
             </template>
 
             <p class="pg-card-list__desc">{{ item.desc }}</p>

@@ -14,6 +14,7 @@
  *   · **未选中任何节点时右侧不展示表格**，给空状态引导（否则用户不知道表格为什么是空的）
  *   · 子表的「创建」必须依附于当前主数据（没选主数据时禁用），避免产生挂空的子记录
  */
+import ActionLink from '../../components/ActionLink.vue';
 import { computed, reactive, ref, watch } from 'vue';
 import { Message, Modal } from '@arco-design/web-vue';
 import { IconPlus, IconFile, IconMore, IconList } from '@arco-iconbox/vue-pangea-mobile';
@@ -187,10 +188,10 @@ function handleRowAction(action: string, record: Record<string, any>) {
     <!-- ========== page-header ========== -->
     <div class="pg-tree-table__header">
       <h2 class="pg-tree-table__title">{{ pageTitle }}</h2>
-      <a-link>
+      <ActionLink>
         <template #icon><IconFile /></template>
         帮助文档
-      </a-link>
+      </ActionLink>
     </div>
 
     <!-- ========== 左树 + 右表 ========== -->
@@ -287,9 +288,9 @@ size="medium"
             >
               <template #actions="{ record }">
                 <a-space :size="8">
-                  <a-link @click="handleRowAction('查看', record)">查看</a-link>
+                  <ActionLink @click="handleRowAction('查看', record)">查看</ActionLink>
                   <a-dropdown @select="(v: any) => handleRowAction(String(v), record)">
-                    <a-link>更多</a-link>
+                    <ActionLink>更多</ActionLink>
                     <template #content>
                       <a-doption value="编辑">编辑</a-doption>
                       <a-doption value="delete">删除</a-doption>

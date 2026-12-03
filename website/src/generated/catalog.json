@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-09-01T14:37:10.227Z",
+  "generatedAt": "2026-12-03T05:33:29.299Z",
   "counts": {
     "pageTemplates": 10,
     "components": 10,
-    "sharedComponents": 1,
+    "sharedComponents": 2,
     "businessComponents": 1
   },
   "pageTemplates": [
@@ -958,6 +958,57 @@
     }
   ],
   "sharedComponents": [
+    {
+      "id": "action-link",
+      "kind": "shared-component",
+      "title": "可键盘操作的文字操作 ActionLink",
+      "status": "stable",
+      "whenToUse": [
+        "表格操作列的查看/编辑/删除",
+        "卡片右上角更多",
+        "区块标题旁的查看全部",
+        "任何点击后触发动作而不是跳转地址的文字链接"
+      ],
+      "whenNotToUse": [
+        "真正跳转地址的链接→直接用带href的a-link",
+        "需要按钮外观→a-button"
+      ],
+      "keyStructure": [
+        "a-link外观",
+        "role=button",
+        "tabindex=0",
+        "回车空格触发click",
+        "可选icon插槽"
+      ],
+      "variants": [
+        "默认",
+        "status=danger",
+        "带图标"
+      ],
+      "composeWith": [
+        "a-table",
+        "a-card",
+        "a-space"
+      ],
+      "composeBoundary": [
+        "只负责键盘可达与触发",
+        "样式与a-link完全一致不另做覆盖",
+        "点击逻辑由使用处的@click实现"
+      ],
+      "pitfalls": [
+        "用a-link加@click做行内动作键盘到不了",
+        "给href写#会和hash路由冲突",
+        "为了键盘可达改成a-button会改变外观"
+      ],
+      "source": "src/components/ActionLink.vue",
+      "tags": [
+        "可访问性",
+        "键盘",
+        "表格",
+        "共享组件"
+      ],
+      "doc": "references/components-shared/action-link.md"
+    },
     {
       "id": "filter-bar",
       "kind": "shared-component",

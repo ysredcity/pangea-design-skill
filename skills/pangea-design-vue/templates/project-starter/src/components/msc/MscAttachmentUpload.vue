@@ -24,6 +24,7 @@
  *   - 批量下载 → `emit('batch-download', 成功文件[])`
  *   这样 demo 可以用 mock、开发交付可以接真实接口，组件本身不用改。
  */
+import ActionLink from '@/components/ActionLink.vue';
 import { computed, ref } from 'vue';
 import { Message } from '@arco-design/web-vue';
 import { IconUpload, IconDownload } from '@arco-iconbox/vue-pangea-mobile';
@@ -200,10 +201,10 @@ defineExpose({ uploadRef });
         <div class="pg-msc-upload__actions">
           <!-- 上传失败的附件没有可下载/预览的产物，只留「删除」 -->
           <template v-if="record.status === 'success'">
-            <a-link @click="onDownload(record)">下载</a-link>
-            <a-link @click="onPreview(record)">预览</a-link>
+            <ActionLink @click="onDownload(record)">下载</ActionLink>
+            <ActionLink @click="onPreview(record)">预览</ActionLink>
           </template>
-          <a-link v-if="!readOnly" status="danger" @click="onRemove(record)">删除</a-link>
+          <ActionLink v-if="!readOnly" status="danger" @click="onRemove(record)">删除</ActionLink>
         </div>
       </template>
     </a-table>

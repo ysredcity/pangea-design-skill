@@ -312,6 +312,7 @@ function handleCirculate() {
 ```vue
 <!-- ApprovalProcess.vue：Tabs + 记录表 + 处理区（核心片段） -->
 <script setup lang="ts">
+import ActionLink from '@/components/ActionLink.vue';
 /**
  * 处理区的行**顺序与组成**随操作变化 → 用两张表数据驱动，不要写「固定超集 + v-if 显隐」
  */
@@ -359,7 +360,7 @@ function setCommentInput(el: unknown) { commentInput.value = (el as { focus?: ()
           <!-- 同一行两端对齐：显示审批记录 / 以发起人身份操作 -->
           <div class="pg-approval-process__bar">
             <a-checkbox v-model="showRecords">显示审批记录</a-checkbox>
-            <a-link @click="openOrigin">以发起人身份操作</a-link>
+            <ActionLink @click="openOrigin">以发起人身份操作</ActionLink>
           </div>
 
           <a-table v-if="showRecords" class="pg-approval-process__table" :columns="columns" :data="records"
@@ -367,7 +368,7 @@ function setCommentInput(el: unknown) { commentInput.value = (el as { focus?: ()
             <template #comment="{ record }">
               <div class="pg-approval-process__comment">
                 <span>{{ record.comment }}</span>
-                <a-link v-if="record.attachment"><template #icon><IconLink /></template>{{ record.attachment }}</a-link>
+                <ActionLink v-if="record.attachment"><template #icon><IconLink /></template>{{ record.attachment }}</ActionLink>
               </div>
             </template>
           </a-table>
@@ -421,7 +422,7 @@ function setCommentInput(el: unknown) { commentInput.value = (el as { focus?: ()
               <div v-else-if="row === 'pickNext'" class="pg-approval-grid__row">
                 <div class="pg-approval-grid__label">即将流向</div>
                 <div class="pg-approval-grid__value pg-approval-grid__value--pick">
-                  <a-link><template #icon><IconPlus /></template>{{ cfg.pickLabel }}</a-link>
+                  <ActionLink><template #icon><IconPlus /></template>{{ cfg.pickLabel }}</ActionLink>
                 </div>
               </div>
 

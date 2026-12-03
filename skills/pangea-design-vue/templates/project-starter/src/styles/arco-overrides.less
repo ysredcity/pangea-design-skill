@@ -17,3 +17,17 @@
 .arco-modal-simple {
   box-sizing: border-box;
 }
+
+/* 键盘焦点可见（G7）：主题默认样式下按钮、链接聚焦时没有可见变化。
+ * 只在 :focus-visible（键盘操作）时出现，鼠标点击不受影响；颜色用主题变量。 */
+.arco-btn:focus-visible,
+.arco-link:focus-visible,
+.arco-pagination-item:focus-visible,
+.arco-collapse-item-header:focus-visible {
+  outline: 2px solid rgb(var(--primary-6));
+  outline-offset: 2px;
+}
+.arco-radio-button:has(input:focus-visible) {
+  outline: 2px solid rgb(var(--primary-6));
+  outline-offset: 2px;
+}

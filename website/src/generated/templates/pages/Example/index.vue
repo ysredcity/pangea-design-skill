@@ -4,6 +4,7 @@
  * ------------------------------------------------------------------
  * 基础表格列表：操作栏（按钮组 + 简单搜索）+ 表格（行选择）+ 分页。
  */
+import ActionLink from '../../components/ActionLink.vue';
 import { ref, reactive } from 'vue';
 import ContractModal from './ContractModal.vue';
 import FilterBar from '../../components/FilterBar.vue';
@@ -150,8 +151,8 @@ function onModalSuccess() {
           <!-- 操作列 -->
           <template #actions>
             <a-space :size="8">
-              <a-link>查看</a-link>
-              <a-link>查看</a-link>
+              <ActionLink>查看</ActionLink>
+              <ActionLink>查看</ActionLink>
             </a-space>
           </template>
         </a-table>

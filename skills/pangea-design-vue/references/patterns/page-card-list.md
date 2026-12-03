@@ -68,7 +68,7 @@ meta:
 - 容器：`flex-wrap`，卡片间距 `gap: 16px`；或用 `a-grid` / CSS grid 自适应列数
 - **每张卡片用 `<a-card>`**，圆角 `8px`（`var(--border-radius-large)`）、边框 `1px solid var(--color-border-2)`
 - 卡片宽度：响应式，一行约 4 个（可按容器宽度自适应，最小宽度约 260–285px）
-- **卡片 header**（`#title` + `#extra`）：标题 `16px semibold`；右上角 More 链接用 `<a-link>`（primary 色）
+- **卡片 header**（`#title` + `#extra`）：标题 `16px semibold`；右上角 More 链接用 [ActionLink](../components-shared/action-link.md)（primary 色，可键盘操作）
 - **卡片 body**：描述文本（`14px`、`color-text-1`）+ footer
 - **卡片 footer**：左侧头像（`a-avatar` mini）+ 用户名；右侧操作图标（点赞/分享/更多，用**业务图标**从图标包命名导入）。操作图标要有可点击的 **icon-hover 悬停态**——用 `<a-button type="text" shape="circle" size="small">` 包裹图标（悬停出现浅灰圆形背景），不要用裸 `<Icon>`
 
