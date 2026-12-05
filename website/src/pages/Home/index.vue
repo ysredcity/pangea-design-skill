@@ -29,7 +29,7 @@ import catalog from '@/generated/catalog.json';
 
 const router = useRouter();
 
-const SKILL_URL = 'https://github.com/ysredcity/pangea-design-skill/tree/main/skills/pangea-design-vue';
+const SKILL_URL = 'https://github.com/HisenseUED/pangea-design-skill/tree/main/skills/pangea-design-vue';
 
 // ── Hero 统计 ──
 const stats = [

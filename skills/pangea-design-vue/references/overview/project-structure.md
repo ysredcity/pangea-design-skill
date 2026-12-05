@@ -47,7 +47,7 @@ npm run dev          # 本地预览
 **方式二（备选，仅当拿不到本地模板时）：degit 从 GitHub 拉**
 
 ```bash
-npx degit ysredcity/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-pangea-app
+npx degit HisenseUED/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-pangea-app
 ```
 
 > ⚠️ `degit` 需要访问 GitHub，**在无外网出口的沙箱 / 内网环境会失败**——而这种环境下本地模板其实就在 skill 包里，所以**不要把 degit 当默认路径**。

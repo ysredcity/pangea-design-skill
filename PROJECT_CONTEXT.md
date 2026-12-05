@@ -14,7 +14,7 @@ Pangea = 开源组件库 `@arco-design/web-vue` + 公司定制主题包 `@arco-t
 - **产品经理（PM）**：出高保真 demo 原型（mock 数据）。
 - **开发工程师**：基于 PRD 产出符合规范的 UI（真实接口）。
 
-GitHub：https://github.com/ysredcity/pangea-design-skill
+GitHub：https://github.com/HisenseUED/pangea-design-skill（2026-12-05 由 `ysredcity/pangea-design-skill` 转移到 HisenseUED 组织，旧地址自动跳转）
 
 ## 2. 当前状态（Status）
 - ✅ **skill 主体已建**：`skills/pangea-design-vue/`，从官方 arco-design-vue skill 派生。
@@ -588,3 +588,4 @@ pangea-design-skill/
 - 同日待定：改造流程按规模分档（轻量 / 标准 / 完整，降低小改造的验证开销）已提出，用户要求先自行验证 0.2.0 实际使用的消耗再决定，暂不改。
 - 2026-12-01 共享组件 `FilterBar` 修正（由 experience-designer 任务 20261201-newproduct-71 的走查发现，维护人授权直接改）：无 `#title` 时不渲染空标题块（根因：空块与控件间的 flex gap 使换行后控件缩进 12px），控件容器加 `margin-left:auto`；搜索字段下拉加 aria-label 并在挂载后补到内部 input（Arco 下拉不转发属性）。CHANGELOG [Unreleased] Changed 记入；website 重跑 sync，gate 通过。`_tests/meeting-room-booking` 内另有一份旧副本未改（_tests 不入库）。
 - 2026-12-02 走查问题回流规范（来自 experience-designer 任务 20261201-newproduct-71）：quality-gates G7 增加「可点击元素键盘可达」「焦点可见」与键盘实测；table-patterns 新增「操作列可键盘操作」（a-link 无 href 不在 Tab 顺序）；脚手架 arco-overrides.less 加全局 :focus-visible 焦点环；CHANGELOG [Unreleased] 记入，website 已同步。同日续改：新增共享组件 `ActionLink`（外观同 a-link，自带 tabindex / role=button，回车空格触发；文档 `references/components-shared/action-link.md`），脚手架 7 个示例页（Example / FilterList / CardList / TreeTable / Dashboard / ApprovalDetail / MscAttachmentUpload）全部改用，模板文档骨架同步；官网 sync 脚本带上 ActionLink 并改写 business 组件的导入路径；catalog 共享组件 1→2。实测 6 个路由链接均可 Tab 到、颜色字号不变，回车空格触发、焦点环可见；脚手架 vue-tsc / build 与 website gate 通过。
+- 2026-12-05 仓库转移到 HisenseUED 组织（用户要求，保持公开）：Star、Release、标签与历史保留，旧地址跳转；本机 origin 已改；README、SKILL.md、project-structure.md、脚手架 README、官网 4 处链接与 degit 命令改为新地址。待确认：Cloudflare Pages 项目是否需要在新组织下重新授权 GitHub 应用，否则自动构建可能停止。

@@ -60,7 +60,7 @@ const templateMap = [
 ];
 
 function openGithub() {
-  window.open('https://github.com/ysredcity/pangea-design-skill', '_blank');
+  window.open('https://github.com/HisenseUED/pangea-design-skill', '_blank');
 }
 </script>
 
@@ -172,7 +172,7 @@ function openGithub() {
         </a-space>
         <p class="pg-guide__hint">
           <IconCommand class="pg-guide__hint-icon" />
-          想手动起项目也可以（可选）：<code>npx degit ysredcity/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-app</code>，然后 <code>npm install &amp;&amp; npm run dev</code>。
+          想手动起项目也可以（可选）：<code>npx degit HisenseUED/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-app</code>，然后 <code>npm install &amp;&amp; npm run dev</code>。
         </p>
       </section>
     </div>

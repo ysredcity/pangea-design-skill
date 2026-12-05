@@ -52,7 +52,7 @@ Pangea 在开源组件库 `@arco-design/web-vue`（Arco Design Vue）之上，�
 ### 工程结构与生成层级铁律
 
 - 技术栈：Vue 3 + Vite + TS + Vue Router + `@arco-design/web-vue` + Pangea 主题包/图标包。
-- **产出页面不能独立运行**，必须落在完整工程里。**始终基于脚手架 `templates/project-starter/` 起步**（已实测 install/build/dev 通过）：**首选把 skill 自带的该目录直接复制到目标位置**（不依赖外网）；拿不到本地模板时才退到 `npx degit ysredcity/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-app`（需 GitHub 出网，沙箱/内网可能失败）。不要只交付孤立 `.vue` 文件。详见 [project-structure.md](references/overview/project-structure.md)。
+- **产出页面不能独立运行**，必须落在完整工程里。**始终基于脚手架 `templates/project-starter/` 起步**（已实测 install/build/dev 通过）：**首选把 skill 自带的该目录直接复制到目标位置**（不依赖外网）；拿不到本地模板时才退到 `npx degit HisenseUED/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-app`（需 GitHub 出网，沙箱/内网可能失败）。不要只交付孤立 `.vue` 文件。详见 [project-structure.md](references/overview/project-structure.md)。
 - **主题包** `@arco-themes/vue-pangea-3-linear` 通过 `@arco-plugins/vite-vue` 的 `theme` 选项接入（脚手架已内置）；`less` 为必需 devDep；`main.ts` 显式 `import` 主题 `theme.css` 以保证运行时 CSS 变量。
 - **图标分工（铁律）**：组件内建的**功能性图标**（Modal 关闭、Select 下拉箭头、DatePicker 日历等）用 **Arco 默认，不替换**（不启用 `iconBox` 全局替换，否则会破坏组件内部样式）；**业务/内容图标**从 Pangea 图标包**命名导入**（如 `import { IconGlobal } from '@arco-iconbox/vue-pangea-mobile'`），`font-size` 控制大小、`color` 控制颜色；不确定图标名就问用户，不臆造。
 - **全局 Layout 是稳定骨架，具体页面是它内部的路由子页面**：页面放 `src/pages/<PageName>/index.vue`，注册为全局 Layout 路由的 `children`，渲染在 Layout 的 `<router-view/>` 中。
@@ -445,7 +445,7 @@ Agent 对 PM 的反馈应简洁、非技术性：
 cp -R <skill 目录>/templates/project-starter <目标目录> && cd <目标目录> && npm install
 ```
 
-**备选（仅当拿不到本地模板时）**：`npx degit ysredcity/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-app`。
+**备选（仅当拿不到本地模板时）**：`npx degit HisenseUED/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-app`。
 
 > ⚠️ `degit` 需要访问 GitHub，**在无外网出口的沙箱 / 内网环境会失败**，而此时本地模板其实就在 skill 包里——所以别把 degit 当默认路径。
 > `npm install` 仍需访问 npm registry；三个核心包（`@arco-design/web-vue`、`@arco-themes/vue-pangea-3-linear`、`@arco-iconbox/vue-pangea-mobile`）都在**公共 npm registry** 上，无需配置私有源。若 `npm install` 失败，先查网络 / 代理 / Node 版本，不要去改 registry。

@@ -36,7 +36,7 @@ npm run dev        # 本地预览；npm run build 产出生产包
 备选（拿不到本地模板时，需能访问 GitHub）：
 
 ```bash
-npx degit ysredcity/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-pangea-app
+npx degit HisenseUED/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-pangea-app
 ```
 
 > 三个核心包（组件库 / 主题包 / 图标包）都在**公共 npm registry**，无需配置私有源。

@@ -41,7 +41,7 @@ import {
 import { componentMenuItems } from '@/pages/Components/registry';
 import TemplatePreviewBack from '@/components/TemplatePreviewBack.vue';
 
-const GITHUB_URL = 'https://github.com/ysredcity/pangea-design-skill';
+const GITHUB_URL = 'https://github.com/HisenseUED/pangea-design-skill';
 function openGithub() {
   window.open(GITHUB_URL, '_blank', 'noopener');
 }

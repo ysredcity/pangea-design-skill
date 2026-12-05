@@ -46,7 +46,7 @@ const checks = [
 const LINT_CMD = 'node scripts/lint-tokens.mjs <项目源码目录>';
 
 function openGithub() {
-  window.open('https://github.com/ysredcity/pangea-design-skill/tree/main/skills/pangea-design-universal', '_blank');
+  window.open('https://github.com/HisenseUED/pangea-design-skill/tree/main/skills/pangea-design-universal', '_blank');
 }
 </script>
 

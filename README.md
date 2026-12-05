@@ -58,7 +58,7 @@ pangea-design-skill/
 
 ### 一键起一个可运行工程（degit）
 ```bash
-npx degit ysredcity/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-pangea-app
+npx degit HisenseUED/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-pangea-app
 cd my-pangea-app && npm install && npm run dev
 ```
 或直接进入 `skills/pangea-design-vue/templates/project-starter` 后 `npm install && npm run dev`。
